@@ -1,0 +1,9 @@
+{
+  "homepage": "https://MohanaSudhan-BIT.github.io/Agentware-2026",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  },
+  "perdeploy":"npm run dev",
+  "deploy":"gh-pages -d build"
+
+}
