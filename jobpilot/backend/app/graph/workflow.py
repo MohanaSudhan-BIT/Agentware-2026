@@ -52,32 +52,31 @@ def build_graph():
     return builder.compile()
 
 
-async def run_workflow(run_id: str, trigger: str = "manual", demo_mode: bool | None = None) -> dict[str, Any]:
+async def run_workflow(run_id: str, trigger: str = "manual", demo_mode: bool | None = None, user_id: str | None = None) -> dict[str, Any]:
     db = SessionLocal()
     run = db.get(AgentRun, run_id)
     if not run:
         raise ValueError("Run not found")
     demo_mode = run.demo_mode if demo_mode is None else demo_mode
     set_agent_state(db, "running", "load_profile", run_id)
+    resolved_user_id = user_id
+    if not resolved_user_id:
+        profile = db.query(__import__("app.models", fromlist=["CandidateProfile"]).CandidateProfile).first()
+        if profile:
+            resolved_user_id = profile.user_id
+        else:
+            from app.models import User
+
+            user = db.query(User).first()
+            resolved_user_id = user.id if user else "demo-user"
     state: JobPilotState = {
         "run_id": run_id,
-        "user_id": "demo-user",
+        "user_id": resolved_user_id,
         "errors": [],
         "demo_mode": demo_mode,
         "ai_mode": settings.ai_mode,
         "current_node": "load_profile",
     }
-    user_id = state["user_id"]
-    profile = db.query(__import__("app.models", fromlist=["CandidateProfile"]).CandidateProfile).first()
-    if profile:
-        user_id = profile.user_id
-        state["user_id"] = user_id
-    else:
-        from app.models import User
-
-        user = db.query(User).first()
-        if user:
-            state["user_id"] = user.id
     db.close()
     try:
         graph = build_graph()
