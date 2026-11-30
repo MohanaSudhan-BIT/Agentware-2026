@@ -25,6 +25,7 @@ reads `manifest.json`; JobPilot's own functions never see either file.
 From this directory (uses global Python 3.14; no venv or DB required):
 
 ```powershell
+cd trap-pack
 py -3.14 scripts\trap_harness.py
 ```
 
