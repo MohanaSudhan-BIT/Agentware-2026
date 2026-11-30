@@ -14,9 +14,9 @@ from app.websocket import manager
 router = APIRouter(prefix="/api/agent", tags=["agent"])
 
 
-async def _launch(run_id: str, demo_mode: bool) -> None:
+async def _launch(run_id: str, demo_mode: bool, user_id: str | None = None) -> None:
     await manager.broadcast({"type": "run_started", "run_id": run_id})
-    asyncio.create_task(run_workflow(run_id, "manual", demo_mode))
+    asyncio.create_task(run_workflow(run_id, "manual", demo_mode, user_id=user_id))
 
 
 @router.post("/start", response_model=AgentRunOut)
@@ -25,7 +25,7 @@ async def start(user: User = Depends(get_current_user), db: Session = Depends(ge
         run = agent_service.start_agent(db, "manual")
     except RuntimeError as exc:
         raise HTTPException(status_code=409, detail=str(exc))
-    await _launch(run.id, run.demo_mode)
+    await _launch(run.id, run.demo_mode, user.id)
     return run
 
 
@@ -40,7 +40,7 @@ async def resume(user: User = Depends(get_current_user), db: Session = Depends(g
         run = agent_service.resume_agent(db)
     except RuntimeError as exc:
         raise HTTPException(status_code=409, detail=str(exc))
-    await _launch(run.id, run.demo_mode)
+    await _launch(run.id, run.demo_mode, user.id)
     return run
 
 
