@@ -1,10 +1,13 @@
 {
+  "homepage": "https://MohanaSudhan-BIT.github.io/Agentware-2026",
   "name": "jobpilot-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "scripts": {
+  "scripts": { 
     "dev": "vite",
+    "predeploy":"npm run build",
+    "deploy":"gh-pages -d built",
     "build": "tsc --noEmit && vite build",
     "test": "vitest",
     "lint": "tsc --noEmit"
