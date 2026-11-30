@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     jobpilot_log_level: str = "INFO"
     jobpilot_disable_scheduler: bool = False
     vite_api_url: str = "http://127.0.0.1:8000"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cross_site_cookies: bool = False
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     @property
     def data_dir(self) -> Path:

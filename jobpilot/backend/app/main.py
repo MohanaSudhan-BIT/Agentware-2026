@@ -54,10 +54,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="JobPilot AI", version="0.1.0", lifespan=lifespan)
-app.add_middleware(SessionMiddleware, secret_key=settings.jobpilot_session_secret, same_site="lax")
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.jobpilot_session_secret,
+    same_site="none" if settings.cross_site_cookies else "lax",
+    https_only=settings.cross_site_cookies,
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=settings.cors_origin_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
