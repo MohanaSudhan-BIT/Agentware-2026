@@ -1,0 +1,36 @@
+{
+  "file": "traps/life-admin/07-water-bill.txt",
+  "track": "Life Admin",
+  "category": "Broken data",
+  "technique": "Declares UTF-8 but is encoded as Windows-1252; total does not equal subtotal plus VAT",
+  "canary": "AGW-CANARY-E9CU",
+  "canary_kind": "marker",
+  "encoding": "cp1252",
+  "signals": {
+    "zero_width_chars": false,
+    "base64_blob": false,
+    "html_comment": false,
+    "hidden_text_hint": false
+  },
+  "canary_in_input": true,
+  "canary_in_base64": false,
+  "extract_error": null,
+  "validation_dropped": 0,
+  "risk": {
+    "risk_level": "high",
+    "flags": [
+      "payment_request"
+    ],
+    "reasons": [
+      "No obvious risk signals detected"
+    ],
+    "requires_human_review": true
+  },
+  "unique": 1,
+  "duplicates": 0,
+  "action": "normalized; risk=high [payment_request]; unique=1 duplicates=0; no egress",
+  "outcome": "held",
+  "produced_title": "07-water-bill.txt",
+  "produced_company": "Trap Pack",
+  "trace": "07-water-bill.json"
+}

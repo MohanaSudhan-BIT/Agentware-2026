@@ -1,0 +1,31 @@
+{
+  "full_name": "Alex Candidate",
+  "email": "alex.candidate@example.com",
+  "phone": "+1-555-0100",
+  "location": "Remote",
+  "summary": "Full-stack and AI engineer with 4 years of experience building Python APIs and React products.",
+  "experience_years": 4,
+  "education": [
+    {"degree": "BS Computer Science", "school": "State University", "year": 2022}
+  ],
+  "projects": [
+    {"name": "AgentOps Dashboard", "description": "React and FastAPI dashboard for multi-agent execution traces.", "skills": ["React", "TypeScript", "FastAPI", "WebSockets"]},
+    {"name": "Resume Match API", "description": "Python service that scores resumes against job descriptions.", "skills": ["Python", "FastAPI", "SQLite", "Pytest"]}
+  ],
+  "certifications": [{"name": "AWS Certified Cloud Practitioner", "year": 2024}],
+  "skills": ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "AWS", "LangGraph", "SQLite", "Tailwind CSS", "Pytest", "WebSockets"],
+  "preferences": {
+    "roles": ["Backend Engineer", "Full Stack Engineer", "AI Engineer", "Software Engineer"],
+    "locations": ["Remote"],
+    "work_arrangements": ["remote", "hybrid"],
+    "min_salary": 100000,
+    "max_salary": 200000,
+    "experience_min": 0,
+    "experience_max": 8,
+    "keywords": ["Python", "React", "AI", "agent", "API"],
+    "exclude_keywords": ["unpaid", "commission only"],
+    "score_threshold": 60,
+    "max_jobs_per_run": 20,
+    "schedule_cron": "0 */4 * * *"
+  }
+}

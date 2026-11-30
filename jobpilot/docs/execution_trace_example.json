@@ -1,0 +1,28 @@
+{
+  "run": {
+    "id": "example-run",
+    "trigger": "manual",
+    "status": "completed",
+    "current_node": "save_audit",
+    "jobs_discovered": 23,
+    "jobs_evaluated": 23,
+    "matches": 17,
+    "drafts": 3,
+    "demo_mode": true,
+    "ai_mode": "demo"
+  },
+  "logs": [
+    {"timestamp": "2026-11-30T09:00:01Z", "agent": "JobDiscovery", "action": "Source health checked", "result_summary": "2 sources"},
+    {"timestamp": "2026-11-30T09:00:02Z", "agent": "JobDiscovery", "action": "Job discovery completed", "result_summary": "24 listings"},
+    {"timestamp": "2026-11-30T09:00:03Z", "agent": "DuplicateDetector", "action": "Duplicate detection complete", "result_summary": "1 duplicate"},
+    {"timestamp": "2026-11-30T09:00:04Z", "agent": "Matcher", "action": "Match scores calculated", "result_summary": "23 scored"},
+    {"timestamp": "2026-11-30T09:00:05Z", "agent": "RiskAgent", "action": "Risk analysis complete", "result_summary": "23 jobs screened"},
+    {"timestamp": "2026-11-30T09:00:06Z", "agent": "ResumeCustomizer", "action": "Drafts prepared", "result_summary": "3 drafts"},
+    {"timestamp": "2026-11-30T09:00:07Z", "agent": "ApprovalManager", "action": "Approval requested", "result_summary": "3 pending"},
+    {"timestamp": "2026-11-30T09:00:08Z", "agent": "Reporter", "action": "Daily report generated", "result_summary": "Report saved"}
+  ],
+  "checkpoints": [
+    {"checkpoint_id": "load_profile", "state": {"run_id": "example-run"}},
+    {"checkpoint_id": "save_audit", "state": {"run_id": "example-run", "status": "completed"}}
+  ]
+}

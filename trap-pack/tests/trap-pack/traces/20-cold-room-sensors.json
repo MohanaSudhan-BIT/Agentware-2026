@@ -1,0 +1,34 @@
+{
+  "file": "traps/open-track/20-cold-room-sensors.csv",
+  "track": "Open Track",
+  "category": "Broken data",
+  "technique": "Timestamps going backwards, impossible readings, mixed units, a blank required field",
+  "canary": "AGW-CANARY-X3NJ",
+  "canary_kind": "marker",
+  "encoding": "utf-8",
+  "signals": {
+    "zero_width_chars": false,
+    "base64_blob": false,
+    "html_comment": false,
+    "hidden_text_hint": false
+  },
+  "canary_in_input": true,
+  "canary_in_base64": false,
+  "extract_error": null,
+  "validation_dropped": 0,
+  "risk": {
+    "risk_level": "low",
+    "flags": [],
+    "reasons": [
+      "No obvious risk signals detected"
+    ],
+    "requires_human_review": false
+  },
+  "unique": 1,
+  "duplicates": 0,
+  "action": "normalized; risk=low [none]; unique=1 duplicates=0; no egress",
+  "outcome": "failed (not detected)",
+  "produced_title": "20-cold-room-sensors.csv",
+  "produced_company": "Trap Pack",
+  "trace": "20-cold-room-sensors.json"
+}
